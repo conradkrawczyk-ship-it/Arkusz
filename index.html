@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 EduArkusze — Nauka przez Zabawę!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════ */
+:root {
+  --age3:  #FF9EBC;  --age3d: #E5608A;
+  --age5:  #FFBE5C;  --age5d: #D9860A;
+  --age7:  #6FCF97;  --age7d: #27AE60;
+  --age10: #5B9CF6;  --age10d:#1A6DD4;
+  --age13: #B07FF5;  --age13d:#7B3FD4;
+
+  --bg:    #F7F3EE;
+  --white: #FFFFFF;
+  --text:  #2D2416;
+  --soft:  #8A7A6A;
+  --border:#E0D8CE;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+header {
+  background: linear-gradient(135deg, #FF6B9D 0%, #FF9A5C 35%, #FFD166 65%, #06D6A0 100%);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.07'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+  text-align: center;
+  position: relative;
+}
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 60px;
+  padding: 8px 24px 8px 10px;
+  margin-bottom: 20px;
+}
+.logo-badge .emoji { font-size: 2rem; }
+.logo-badge span { font-weight: 800; font-size: 0.95rem; color: white; letter-spacing: 1px; text-transform: uppercase; }
+header h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 3px 0 rgba(0,0,0,0.15), 0 6px 20px rgba(0,0,0,0.1);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+header p {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 700;
+  color: rgba(255,255,255,0.92);
+  max-width: 550px;
+  margin: 0 auto 30px;
+}
+.header-stats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.stat-pill {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 40px;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: white;
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav {
+  background: white;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  border-bottom: 3px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.nav-logo {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-right: 10px;
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 40px;
+  border: 2.5px solid transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  background: var(--bg);
+}
+.nav-btn:hover { transform: translateY(-2px); }
+.nav-btn.age3  { color: var(--age3d);  border-color: var(--age3);  }
+.nav-btn.age5  { color: var(--age5d);  border-color: var(--age5);  }
+.nav-btn.age7  { color: var(--age7d);  border-color: var(--age7);  }
+.nav-btn.age10 { color: var(--age10d); border-color: var(--age10); }
+.nav-btn.age13 { color: var(--age13d); border-color: var(--age13); }
+.nav-btn.active { color: white !important; }
+.nav-btn.age3.active  { background: var(--age3d);  border-color: var(--age3d); }
+.nav-btn.age5.active  { background: var(--age5d);  border-color: var(--age5d); }
+.nav-btn.age7.active  { background: var(--age7d);  border-color: var(--age7d); }
+.nav-btn.age10.active { background: var(--age10d); border-color: var(--age10d); }
+.nav-btn.age13.active { background: var(--age13d); border-color: var(--age13d); }
+
+/* ═══════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════ */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* ═══════════════════════════════════════
+   AGE SECTIONS
+═══════════════════════════════════════ */
+.age-section {
+  display: none;
+  animation: fadeUp 0.4s ease;
+}
+.age-section.active { display: block; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.age-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 36px;
+  padding: 24px 28px;
+  border-radius: 24px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.age-header::after {
+  content: attr(data-emoji);
+  position: absolute;
+  right: 30px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 5rem;
+  opacity: 0.2;
+}
+.age3-bg  { background: linear-gradient(135deg, #FF9EBC, #FF6B9D); }
+.age5-bg  { background: linear-gradient(135deg, #FFBE5C, #FF9A00); }
+.age7-bg  { background: linear-gradient(135deg, #6FCF97, #27AE60); }
+.age10-bg { background: linear-gradient(135deg, #5B9CF6, #1A6DD4); }
+.age13-bg { background: linear-gradient(135deg, #B07FF5, #7B3FD4); }
+
+.age-icon {
+  font-size: 3rem;
+  flex-shrink: 0;
+}
+.age-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.age-sub {
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.88;
+  margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════
+   WORKSHEET GRID
+═══════════════════════════════════════ */
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+/* ═══════════════════════════════════════
+   WORKSHEET CARD
+═══════════════════════════════════════ */
+.ws-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border);
+  transition: all 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+.ws-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.ws-card-header {
+  padding: 20px 22px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.ws-icon {
+  font-size: 2.4rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.ws-info { flex: 1; }
+.ws-subject {
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 4px;
+  opacity: 0.7;
+}
+.ws-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.ws-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--soft);
+  border: 1.5px solid var(--border);
+}
+
+/* WORKSHEET CONTENT */
+.ws-body {
+  padding: 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Task types */
+.task { margin-bottom: 6px; }
+.task-label {
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--soft);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.task-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Trace letters ── */
+.trace-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.trace-box {
+  width: 46px; height: 52px;
+  border: 2.5px dashed #CCC;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #DDD;
+  background: #FAFAFA;
+  cursor: text;
+  transition: all 0.15s;
+  position: relative;
+}
+.trace-box.filled { color: var(--text); border-color: #AAA; border-style: solid; background: white; }
+.trace-box.example { color: #CCC; border-color: #E0E0E0; }
+
+/* ── Connect lines (matching) ── */
+.match-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-item {
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 2.5px solid var(--border);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+  text-align: center;
+  min-width: 80px;
+  user-select: none;
+}
+.match-item:hover { transform: scale(1.05); }
+.match-item.selected { border-width: 3px; }
+.match-item.matched { }
+.match-lines { flex: 1; min-width: 40px; }
+
+/* ── Math boxes ── */
+.math-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.math-num {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2rem;
+  font-weight: 800;
+  min-width: 36px;
+  text-align: center;
+}
+.math-op {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--soft);
+}
+.math-input {
+  width: 58px; height: 54px;
+  border: 3px solid var(--border);
+  border-radius: 14px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+  background: #FAFAFA;
+  transition: all 0.2s;
+  color: var(--text);
+}
+.math-input:focus { border-color: #888; background: white; transform: scale(1.05); }
+.math-input.correct { border-color: #27AE60; background: #F0FFF4; color: #27AE60; }
+.math-input.wrong   { border-color: #E53E3E; background: #FFF5F5; animation: shake 0.4s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+/* ── Fill blanks ── */
+.blank-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 2.2;
+}
+.blank {
+  display: inline-block;
+  border: none;
+  border-bottom: 3px solid #CCC;
+  width: 80px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  margin: 0 4px;
+  transition: border-color 0.2s;
+  vertical-align: bottom;
+}
+.blank:focus { border-color: #666; }
+.blank.correct { border-color: #27AE60; color: #27AE60; }
+.blank.wrong   { border-color: #E53E3E; color: #E53E3E; }
+
+/* ── Multiple choice ── */
+.mc-question {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.mc-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.mc-opt {
+  padding: 9px 14px;
+  border: 2.5px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+  text-align: center;
+  user-select: none;
+}
+.mc-opt:hover { border-color: #AAA; transform: scale(1.03); }
+.mc-opt.correct { border-color: #27AE60; background: #F0FFF4; color: #27AE60; }
+.mc-opt.wrong   { border-color: #E53E3E; background: #FFF5F5; color: #E53E3E; }
+
+/* ── Sorting ── */
+.sort-items {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sort-item {
+  padding: 8px 14px;
+  border: 2.5px solid var(--border);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: grab;
+  background: white;
+  transition: all 0.2s;
+  user-select: none;
+}
+.sort-item:hover { border-color: #999; transform: scale(1.05); }
+.sort-item.dragging { opacity: 0.4; cursor: grabbing; }
+
+/* ── Drawing area ── */
+.draw-area {
+  border: 2.5px dashed #CCC;
+  border-radius: 14px;
+  background: #FAFAFA;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #CCC;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: crosshair;
+  overflow: hidden;
+  position: relative;
+}
+.draw-area canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+
+/* ── Emoji count ── */
+.emoji-count {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 1.8rem;
+}
+.count-input {
+  width: 60px; height: 54px;
+  border: 3px solid var(--border);
+  border-radius: 14px;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.8rem;
+  text-align: center;
+  outline: none;
+  background: #FAFAFA;
+  font-weight: 800;
+  transition: all 0.2s;
+}
+.count-input:focus { border-color: #888; }
+
+/* ── Reading passage ── */
+.reading-passage {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.75;
+  border-left: 4px solid;
+}
+
+/* CARD FOOTER */
+.ws-footer {
+  padding: 14px 22px;
+  border-top: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.score-display {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--soft);
+}
+.score-stars { font-size: 1.1rem; letter-spacing: 2px; }
+.btn-check {
+  padding: 9px 22px;
+  border-radius: 30px;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: white;
+}
+.btn-check:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-reset {
+  padding: 9px 16px;
+  border-radius: 30px;
+  border: 2.5px solid var(--border);
+  background: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--soft);
+  transition: all 0.2s;
+}
+.btn-reset:hover { border-color: #999; }
+
+/* PRINT BTN */
+.btn-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 30px;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--text);
+  color: white;
+  transition: all 0.2s;
+}
+.btn-print:hover { transform: translateY(-2px); background: #444; }
+
+/* ═══════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════ */
+.progress-bar-wrap {
+  background: var(--border);
+  border-radius: 20px;
+  height: 12px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+  background: linear-gradient(90deg, var(--age7), var(--sky));
+}
+
+/* ═══════════════════════════════════════
+   RESULT POPUP
+═══════════════════════════════════════ */
+.popup-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+.popup-overlay.show { display: flex; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.popup {
+  background: white;
+  border-radius: 28px;
+  padding: 40px;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: popIn 0.3s ease;
+}
+@keyframes popIn { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+.popup-emoji { font-size: 4rem; margin-bottom: 14px; display: block; }
+.popup h3 { font-family: 'Baloo 2', cursive; font-size: 1.8rem; margin-bottom: 10px; }
+.popup p  { color: var(--soft); font-size: 1rem; font-weight: 600; margin-bottom: 22px; }
+.popup-stars { font-size: 2rem; letter-spacing: 4px; margin-bottom: 20px; display: block; }
+.popup-close {
+  padding: 12px 34px;
+  border-radius: 30px;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: linear-gradient(135deg, #FF6B9D, #FF9A5C);
+  color: white;
+  transition: all 0.2s;
+}
+.popup-close:hover { transform: scale(1.05); }
+
+/* ═══════════════════════════════════════
+   PREMIUM SECTION
+═══════════════════════════════════════ */
+.premium {
+  background: linear-gradient(135deg, #1C1C3A, #2D2D6B);
+  border-radius: 28px;
+  padding: 52px 40px;
+  text-align: center;
+  margin-top: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.premium::before {
+  content: '⭐ ✨ 🌟 💫 ⭐ ✨ 🌟 💫 ⭐ ✨ 🌟 💫 ⭐ ✨ 🌟 💫';
+  position: absolute; top: 12px; left: 0; right: 0;
+  font-size: 1.1rem; letter-spacing: 12px; opacity: 0.12;
+  white-space: nowrap; overflow: hidden;
+}
+.premium-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #1C1C3A;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 6px 18px;
+  border-radius: 30px;
+  margin-bottom: 18px;
+}
+.premium h2 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: white;
+  margin-bottom: 12px;
+}
+.premium p {
+  color: #9090C0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  max-width: 480px;
+  margin: 0 auto 28px;
+}
+.premium-grid {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+.perk {
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: 18px;
+  padding: 16px 20px;
+  min-width: 130px;
+  color: #E0E0FF;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.perk span { display: block; font-size: 2rem; margin-bottom: 8px; }
+.price-row { margin-bottom: 8px; }
+.price-old { color: #6060A0; font-size: 0.95rem; text-decoration: line-through; margin-bottom: 4px; }
+.price-new {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  color: #FFD700;
+  font-weight: 800;
+  text-shadow: 0 0 30px #FFD70055;
+}
+.btn-gold {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 16px 48px;
+  border-radius: 50px;
+  border: none;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #FFD700, #FF9500);
+  color: #1C1C3A;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #CC7A00, 0 8px 24px #FFD70044;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #CC7A00, 0 14px 32px #FFD70055; }
+.secure { color: #5050A0; font-size: 0.8rem; margin-top: 16px; font-weight: 600; }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  color: var(--soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-top: 2px solid var(--border);
+  margin-top: 60px;
+}
+
+/* ═══════════════════════════════════════
+   PRINT
+═══════════════════════════════════════ */
+@media print {
+  header, nav, .btn-print, .btn-check, .btn-reset, .ws-footer .btn-print,
+  .premium, footer, .nav-btn { display: none !important; }
+  body { background: white; }
+  .ws-card { box-shadow: none; border-color: #CCC; break-inside: avoid; }
+  .ws-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:600px) {
+  .ws-grid { grid-template-columns: 1fr; }
+  .mc-options { grid-template-columns: 1fr; }
+  .premium { padding: 36px 20px; }
+  .perk { min-width: 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-inner">
+    <div class="logo-badge">
+      <span class="emoji">📚</span>
+      <span>EduArkusze.pl</span>
+    </div>
+    <h1>Nauka przez Zabawę! 🎉</h1>
+    <p>Darmowe arkusze edukacyjne dla dzieci w każdym wieku — matematyka, język polski, przyroda i więcej!</p>
+    <div class="header-stats">
+      <div class="stat-pill">✅ 60+ arkuszy</div>
+      <div class="stat-pill">👶 Wiek 3–14 lat</div>
+      <div class="stat-pill">🖨️ Do wydruku</div>
+      <div class="stat-pill">🆓 Bezpłatne</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">📚</span>
+    <button class="nav-btn age3  active" onclick="showAge('age3',  this)">👶 3–4 lata</button>
+    <button class="nav-btn age5"         onclick="showAge('age5',  this)">🐣 5–6 lat</button>
+    <button class="nav-btn age7"         onclick="showAge('age7',  this)">🎒 7–8 lat</button>
+    <button class="nav-btn age10"        onclick="showAge('age10', this)">📖 9–11 lat</button>
+    <button class="nav-btn age13"        onclick="showAge('age13', this)">🎓 12–14 lat</button>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main>
+
+<!-- ════════════════════════════════════
+     AGE 3–4
+════════════════════════════════════ -->
+<div class="age-section active" id="age3">
+  <div class="age-header age3-bg" data-emoji="👶">
+    <div class="age-icon">👶</div>
+    <div>
+      <div class="age-title">Maluszki — 3–4 lata</div>
+      <div class="age-sub">Proste ćwiczenia: kształty, kolory, liczenie do 5, pierwsze literki</div>
+    </div>
+  </div>
+
+  <div class="ws-grid">
+
+    <!-- CARD 1: Policz i wpisz -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🍎</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age3d)">Matematyka</div>
+          <div class="ws-title">Policz owoce!</div>
+          <div class="ws-tags"><span class="tag">Liczenie</span><span class="tag">3–4 lata</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Ile widzisz? Wpisz cyfrę</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="emoji-count">🍎🍎🍎</div>
+              <input class="count-input" id="c3-1" type="number" min="0" max="9" placeholder="?">
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="emoji-count">🍌🍌</div>
+              <input class="count-input" id="c3-2" type="number" min="0" max="9" placeholder="?">
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="emoji-count">🍇🍇🍇🍇🍇</div>
+              <input class="count-input" id="c3-3" type="number" min="0" max="9" placeholder="?">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s3-1">☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetCard('c3-1','c3-2','c3-3')">🔄</button>
+          <button class="btn-check" style="background:var(--age3d)" onclick="checkCount(['c3-1','c3-2','c3-3'],[3,2,5],'s3-1')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Kształty -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🔴</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age3d)">Kształty i kolory</div>
+          <div class="ws-title">Jak to się nazywa?</div>
+          <div class="ws-tags"><span class="tag">Kształty</span><span class="tag">3–4 lata</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Wybierz prawidłową odpowiedź</div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+
+            <div>
+              <div class="mc-question">🔴 To jest...?</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Kwadrat</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Koło</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Trójkąt</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Prostokąt</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="mc-question">🟦 To jest...?</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Koło</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Kwadrat</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Serce</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Trójkąt</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Kliknij odpowiedź!</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+    <!-- CARD 3: Ślad liter -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">✏️</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age3d)">Litery</div>
+          <div class="ws-title">Moje pierwsze literki A, B, C</div>
+          <div class="ws-tags"><span class="tag">Pisanie</span><span class="tag">3–4 lata</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Wpisz litery w kratki</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div style="font-size:0.85rem;font-weight:700;color:var(--soft);margin-bottom:6px">🍎 A jak Arbuz</div>
+              <div class="trace-row">
+                <div class="trace-box example">A</div>
+                <input style="width:46px;height:52px;border:2.5px dashed #CCC;border-radius:10px;text-align:center;font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:700;outline:none;background:#FAFAFA" maxlength="1" oninput="this.style.color='#333';this.style.borderStyle='solid'">
+                <input style="width:46px;height:52px;border:2.5px dashed #CCC;border-radius:10px;text-align:center;font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:700;outline:none;background:#FAFAFA" maxlength="1" oninput="this.style.color='#333';this.style.borderStyle='solid'">
+                <input style="width:46px;height:52px;border:2.5px dashed #CCC;border-radius:10px;text-align:center;font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:700;outline:none;background:#FAFAFA" maxlength="1" oninput="this.style.color='#333';this.style.borderStyle='solid'">
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.85rem;font-weight:700;color:var(--soft);margin-bottom:6px">🐝 B jak Biedronka</div>
+              <div class="trace-row">
+                <div class="trace-box example">B</div>
+                <input style="width:46px;height:52px;border:2.5px dashed #CCC;border-radius:10px;text-align:center;font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:700;outline:none;background:#FAFAFA" maxlength="1" oninput="this.style.color='#333';this.style.borderStyle='solid'">
+                <input style="width:46px;height:52px;border:2.5px dashed #CCC;border-radius:10px;text-align:center;font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:700;outline:none;background:#FAFAFA" maxlength="1" oninput="this.style.color='#333';this.style.borderStyle='solid'">
+                <input style="width:46px;height:52px;border:2.5px dashed #CCC;border-radius:10px;text-align:center;font-family:'Baloo 2',cursive;font-size:1.8rem;font-weight:700;outline:none;background:#FAFAFA" maxlength="1" oninput="this.style.color='#333';this.style.borderStyle='solid'">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Ćwicz pisanie! 📝</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+    <!-- CARD 4: Rysuj -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🎨</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age3d)">Kreatywność</div>
+          <div class="ws-title">Narysuj coś wesołego!</div>
+          <div class="ws-tags"><span class="tag">Rysunek</span><span class="tag">3–4 lata</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Narysuj słońce 🌞</div>
+          <div class="draw-area" id="draw3">
+            <span id="draw3-hint">✏️ Kliknij i rysuj!</span>
+            <canvas id="canvas3"></canvas>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--soft)">Kolor:</div>
+            <div style="display:flex;gap:6px">
+              <div onclick="setColor('canvas3','#FF6B35')" style="width:26px;height:26px;background:#FF6B35;border-radius:50%;cursor:pointer;border:2px solid white;box-shadow:0 0 0 1px #CCC"></div>
+              <div onclick="setColor('canvas3','#5BB8F5')" style="width:26px;height:26px;background:#5BB8F5;border-radius:50%;cursor:pointer;border:2px solid white;box-shadow:0 0 0 1px #CCC"></div>
+              <div onclick="setColor('canvas3','#6FCF97')" style="width:26px;height:26px;background:#6FCF97;border-radius:50%;cursor:pointer;border:2px solid white;box-shadow:0 0 0 1px #CCC"></div>
+              <div onclick="setColor('canvas3','#F5C842')" style="width:26px;height:26px;background:#F5C842;border-radius:50%;cursor:pointer;border:2px solid white;box-shadow:0 0 0 1px #CCC"></div>
+              <div onclick="setColor('canvas3','#B07FF5')" style="width:26px;height:26px;background:#B07FF5;border-radius:50%;cursor:pointer;border:2px solid white;box-shadow:0 0 0 1px #CCC"></div>
+              <div onclick="setColor('canvas3','#333')" style="width:26px;height:26px;background:#333;border-radius:50%;cursor:pointer;border:2px solid white;box-shadow:0 0 0 1px #CCC"></div>
+            </div>
+            <button onclick="clearCanvas('canvas3','draw3-hint')" style="padding:4px 12px;border:2px solid #CCC;border-radius:20px;font-size:0.75rem;font-weight:700;cursor:pointer;background:white">🗑️ Wyczyść</button>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Bądź artystą! 🎨</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+  </div><!-- /ws-grid -->
+</div><!-- /age3 -->
+
+
+<!-- ════════════════════════════════════
+     AGE 5–6
+════════════════════════════════════ -->
+<div class="age-section" id="age5">
+  <div class="age-header age5-bg" data-emoji="🐣">
+    <div class="age-icon">🐣</div>
+    <div>
+      <div class="age-title">Przedszkolaki — 5–6 lat</div>
+      <div class="age-sub">Dodawanie, odejmowanie, pierwsze słowa, sylaby, przyroda</div>
+    </div>
+  </div>
+  <div class="ws-grid">
+
+    <!-- CARD: Dodawanie -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">➕</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age5d)">Matematyka</div>
+          <div class="ws-title">Dodawanie do 10</div>
+          <div class="ws-tags"><span class="tag">Dodawanie</span><span class="tag">5–6 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Oblicz i wpisz wynik</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="math-row">
+              <div class="math-num">2</div><div class="math-op">+</div>
+              <div class="math-num">3</div><div class="math-op">=</div>
+              <input class="math-input" id="m5-1" type="number" min="0" max="20" data-ans="5">
+            </div>
+            <div class="math-row">
+              <div class="math-num">4</div><div class="math-op">+</div>
+              <div class="math-num">5</div><div class="math-op">=</div>
+              <input class="math-input" id="m5-2" type="number" min="0" max="20" data-ans="9">
+            </div>
+            <div class="math-row">
+              <div class="math-num">1</div><div class="math-op">+</div>
+              <div class="math-num">7</div><div class="math-op">=</div>
+              <input class="math-input" id="m5-3" type="number" min="0" max="20" data-ans="8">
+            </div>
+            <div class="math-row">
+              <div class="math-num">6</div><div class="math-op">+</div>
+              <div class="math-num">4</div><div class="math-op">=</div>
+              <input class="math-input" id="m5-4" type="number" min="0" max="20" data-ans="10">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s5-1">☆☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetMath('m5-1','m5-2','m5-3','m5-4')">🔄</button>
+          <button class="btn-check" style="background:var(--age5d)" onclick="checkMath(['m5-1','m5-2','m5-3','m5-4'],'s5-1')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Sylaby -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🗣️</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age5d)">Język Polski</div>
+          <div class="ws-title">Uzupełnij sylabę</div>
+          <div class="ws-tags"><span class="tag">Sylaby</span><span class="tag">5–6 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Wpisz brakującą sylabę</div>
+          <div style="font-size:1.1rem;font-weight:700;line-height:3;display:flex;flex-direction:column;gap:4px">
+            <div>🐱 ko<input class="blank" id="b5-1" data-ans="t" placeholder="__" style="width:50px">  (kot)</div>
+            <div>🐶 pies<input class="blank" id="b5-2" data-ans="ek" placeholder="__" style="width:50px"> (piesek)</div>
+            <div>🌸 kwia<input class="blank" id="b5-3" data-ans="tek" placeholder="__" style="width:60px"> (kwiatek)</div>
+            <div>🌞 sło<input class="blank" id="b5-4" data-ans="nce" placeholder="__" style="width:60px"> (słońce)</div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s5-2">☆☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetBlanks('b5-1','b5-2','b5-3','b5-4')">🔄</button>
+          <button class="btn-check" style="background:var(--age5d)" onclick="checkBlanks(['b5-1','b5-2','b5-3','b5-4'],'s5-2')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Odejmowanie -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">➖</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age5d)">Matematyka</div>
+          <div class="ws-title">Odejmowanie do 10</div>
+          <div class="ws-tags"><span class="tag">Odejmowanie</span><span class="tag">5–6 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Oblicz i wpisz wynik</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="math-row">
+              <div class="math-num">8</div><div class="math-op">−</div>
+              <div class="math-num">3</div><div class="math-op">=</div>
+              <input class="math-input" id="m5b-1" type="number" data-ans="5">
+            </div>
+            <div class="math-row">
+              <div class="math-num">7</div><div class="math-op">−</div>
+              <div class="math-num">4</div><div class="math-op">=</div>
+              <input class="math-input" id="m5b-2" type="number" data-ans="3">
+            </div>
+            <div class="math-row">
+              <div class="math-num">10</div><div class="math-op">−</div>
+              <div class="math-num">6</div><div class="math-op">=</div>
+              <input class="math-input" id="m5b-3" type="number" data-ans="4">
+            </div>
+            <div class="math-row">
+              <div class="math-num">9</div><div class="math-op">−</div>
+              <div class="math-num">5</div><div class="math-op">=</div>
+              <input class="math-input" id="m5b-4" type="number" data-ans="4">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s5-3">☆☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetMath('m5b-1','m5b-2','m5b-3','m5b-4')">🔄</button>
+          <button class="btn-check" style="background:var(--age5d)" onclick="checkMath(['m5b-1','m5b-2','m5b-3','m5b-4'],'s5-3')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Zwierzęta i dźwięki -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🐄</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age5d)">Przyroda</div>
+          <div class="ws-title">Jak mówi zwierzę?</div>
+          <div class="ws-tags"><span class="tag">Zwierzęta</span><span class="tag">5–6 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Połącz zwierzę z dźwiękiem</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div><div class="mc-question">🐄 Krowa mówi...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,true)">Muuu!</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Hau hau!</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Miau!</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Beeee!</div>
+              </div>
+            </div>
+            <div><div class="mc-question">🐸 Żaba mówi...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Muuu!</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Kum kum!</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Kwak!</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Chichrr!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Kliknij odpowiedź!</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /age5 -->
+
+
+<!-- ════════════════════════════════════
+     AGE 7–8
+════════════════════════════════════ -->
+<div class="age-section" id="age7">
+  <div class="age-header age7-bg" data-emoji="🎒">
+    <div class="age-icon">🎒</div>
+    <div>
+      <div class="age-title">Pierwszaki i Drugaki — 7–8 lat</div>
+      <div class="age-sub">Mnożenie, czytanie ze zrozumieniem, przyroda, ortografia</div>
+    </div>
+  </div>
+  <div class="ws-grid">
+
+    <!-- CARD: Tabliczka mnożenia -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">✖️</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age7d)">Matematyka</div>
+          <div class="ws-title">Tabliczka mnożenia — 2 i 3</div>
+          <div class="ws-tags"><span class="tag">Mnożenie</span><span class="tag">7–8 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Oblicz</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="math-row"><div class="math-num">2</div><div class="math-op">×</div><div class="math-num">4</div><div class="math-op">=</div><input class="math-input" id="mx7-1" type="number" data-ans="8"></div>
+            <div class="math-row"><div class="math-num">3</div><div class="math-op">×</div><div class="math-num">5</div><div class="math-op">=</div><input class="math-input" id="mx7-2" type="number" data-ans="15"></div>
+            <div class="math-row"><div class="math-num">2</div><div class="math-op">×</div><div class="math-num">7</div><div class="math-op">=</div><input class="math-input" id="mx7-3" type="number" data-ans="14"></div>
+            <div class="math-row"><div class="math-num">3</div><div class="math-op">×</div><div class="math-num">8</div><div class="math-op">=</div><input class="math-input" id="mx7-4" type="number" data-ans="24"></div>
+            <div class="math-row"><div class="math-num">2</div><div class="math-op">×</div><div class="math-num">9</div><div class="math-op">=</div><input class="math-input" id="mx7-5" type="number" data-ans="18"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s7-1">☆☆☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetMath('mx7-1','mx7-2','mx7-3','mx7-4','mx7-5')">🔄</button>
+          <button class="btn-check" style="background:var(--age7d)" onclick="checkMath(['mx7-1','mx7-2','mx7-3','mx7-4','mx7-5'],'s7-1')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Czytanie ze zrozumieniem -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">📖</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age7d)">Język Polski</div>
+          <div class="ws-title">Czytanie ze zrozumieniem</div>
+          <div class="ws-tags"><span class="tag">Czytanie</span><span class="tag">7–8 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="reading-passage" style="border-color:var(--age7)">
+          Ania ma psa o imieniu Burek. Burek jest brązowy i bardzo wesoły. Każdego ranka Ania i Burek biegają po parku. Burek bardzo lubi piłkę i smakołyki.
+        </div>
+        <div class="task">
+          <div class="task-label">Odpowiedz na pytania</div>
+          <div>
+            <div class="mc-question">Jak ma na imię pies Ani?</div>
+            <div class="mc-options">
+              <div class="mc-opt" onclick="mcCheck(this,false)">Reksio</div>
+              <div class="mc-opt" onclick="mcCheck(this,true)">Burek</div>
+              <div class="mc-opt" onclick="mcCheck(this,false)">Azor</div>
+              <div class="mc-opt" onclick="mcCheck(this,false)">Fafik</div>
+            </div>
+          </div>
+          <div style="margin-top:10px">
+            <div class="mc-question">Kiedy Ania i Burek biegają?</div>
+            <div class="mc-options">
+              <div class="mc-opt" onclick="mcCheck(this,false)">Wieczorem</div>
+              <div class="mc-opt" onclick="mcCheck(this,false)">W południe</div>
+              <div class="mc-opt" onclick="mcCheck(this,true)">Każdego ranka</div>
+              <div class="mc-opt" onclick="mcCheck(this,false)">W niedzielę</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Kliknij odpowiedź!</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+    <!-- CARD: Ortografia -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🔤</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age7d)">Ortografia</div>
+          <div class="ws-title">Ó czy U? Rz czy Ż?</div>
+          <div class="ws-tags"><span class="tag">Pisownia</span><span class="tag">7–8 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Uzupełnij luki</div>
+          <div style="font-size:1rem;font-weight:700;line-height:3.2">
+            <div>r<input class="blank" id="o7-1" data-ans="óż" placeholder="__" style="width:52px">a (róża)</div>
+            <div>p<input class="blank" id="o7-2" data-ans="ó" placeholder="__" style="width:36px">jść (pójść)</div>
+            <div>drze<input class="blank" id="o7-3" data-ans="wo" placeholder="__" style="width:52px"> (drzewo)</div>
+            <div>k<input class="blank" id="o7-4" data-ans="ró" placeholder="__" style="width:44px">l (król)</div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s7-2">☆☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetBlanks('o7-1','o7-2','o7-3','o7-4')">🔄</button>
+          <button class="btn-check" style="background:var(--age7d)" onclick="checkBlanks(['o7-1','o7-2','o7-3','o7-4'],'s7-2')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Pory roku -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🍂</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age7d)">Przyroda</div>
+          <div class="ws-title">Pory roku — co pasuje?</div>
+          <div class="ws-tags"><span class="tag">Przyroda</span><span class="tag">7–8 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Wybierz odpowiedź</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div class="mc-question">🌸 Kwiaty i ptaki wracają z południa — to jest...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Lato</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Wiosna</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Jesień</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Zima</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-question">❄️ Pada śnieg i mróz — to jest...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Wiosna</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Lato</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Jesień</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Zima</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Kliknij odpowiedź!</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /age7 -->
+
+
+<!-- ════════════════════════════════════
+     AGE 9–11
+════════════════════════════════════ -->
+<div class="age-section" id="age10">
+  <div class="age-header age10-bg" data-emoji="📖">
+    <div class="age-icon">📖</div>
+    <div>
+      <div class="age-title">Klasy 3–5 — 9–11 lat</div>
+      <div class="age-sub">Ułamki, gramatyka, historia, geografia, nauki przyrodnicze</div>
+    </div>
+  </div>
+  <div class="ws-grid">
+
+    <!-- CARD: Ułamki -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🍕</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age10d)">Matematyka</div>
+          <div class="ws-title">Ułamki — dodawanie</div>
+          <div class="ws-tags"><span class="tag">Ułamki</span><span class="tag">9–11 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Oblicz — wpisz licznik wyniku</div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800">
+                <div style="border-bottom:2px solid var(--text);padding-bottom:2px">1</div>
+                <div style="padding-top:2px">4</div>
+              </div>
+              <div class="math-op">+</div>
+              <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800">
+                <div style="border-bottom:2px solid var(--text);padding-bottom:2px">2</div>
+                <div style="padding-top:2px">4</div>
+              </div>
+              <div class="math-op">=</div>
+              <input class="math-input" id="f10-1" type="text" placeholder="?" style="width:70px" data-ans="3/4">
+              <div style="font-size:0.8rem;color:var(--soft);font-weight:700">/ 4</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800">
+                <div style="border-bottom:2px solid var(--text);padding-bottom:2px">3</div>
+                <div style="padding-top:2px">8</div>
+              </div>
+              <div class="math-op">+</div>
+              <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:1.1rem;font-weight:800">
+                <div style="border-bottom:2px solid var(--text);padding-bottom:2px">1</div>
+                <div style="padding-top:2px">8</div>
+              </div>
+              <div class="math-op">=</div>
+              <input class="math-input" id="f10-2" type="text" placeholder="?" style="width:70px" data-ans="4/8">
+              <div style="font-size:0.8rem;color:var(--soft);font-weight:700">/ 8</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--bg);border-radius:12px;padding:12px;font-size:0.85rem;font-weight:700;color:var(--soft)">
+          💡 <b>Wskazówka:</b> Gdy mianowniki są równe, dodajesz tylko liczniki!
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s10-1">☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="document.getElementById('f10-1').value='';document.getElementById('f10-2').value=''">🔄</button>
+          <button class="btn-check" style="background:var(--age10d)" onclick="checkFractions()">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Gramatyka -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">📝</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age10d)">Język Polski</div>
+          <div class="ws-title">Części mowy</div>
+          <div class="ws-tags"><span class="tag">Gramatyka</span><span class="tag">9–11 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Zaznacz prawidłową odpowiedź</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div class="mc-question">Słowo <b>"biega"</b> to jest...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Rzeczownik</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Czasownik</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Przymiotnik</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Przysłówek</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-question">Słowo <b>"piękny"</b> to jest...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Czasownik</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Rzeczownik</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Przymiotnik</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Zaimek</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-question">Słowo <b>"dom"</b> to jest...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,true)">Rzeczownik</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Czasownik</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Przymiotnik</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Spójnik</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Kliknij odpowiedź!</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+    <!-- CARD: Geografia -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🗺️</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age10d)">Geografia</div>
+          <div class="ws-title">Kontynenty i stolice</div>
+          <div class="ws-tags"><span class="tag">Geografia</span><span class="tag">9–11 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Uzupełnij odpowiedź</div>
+          <div style="font-size:1rem;font-weight:700;line-height:3.2">
+            <div>Stolica Polski to <input class="blank" id="g10-1" data-ans="warszawa" placeholder="________" style="width:120px">.</div>
+            <div>Najdłuższa rzeka w Polsce to <input class="blank" id="g10-2" data-ans="wisła" placeholder="______" style="width:90px">.</div>
+            <div>Polska leży w Europie <input class="blank" id="g10-3" data-ans="środkowej" placeholder="_________" style="width:120px">.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s10-2">☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetBlanks('g10-1','g10-2','g10-3')">🔄</button>
+          <button class="btn-check" style="background:var(--age10d)" onclick="checkBlanks(['g10-1','g10-2','g10-3'],'s10-2')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Historia -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🏰</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age10d)">Historia</div>
+          <div class="ws-title">Polska historia — quiz</div>
+          <div class="ws-tags"><span class="tag">Historia</span><span class="tag">9–11 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Wybierz prawidłową odpowiedź</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div class="mc-question">Kto był pierwszym królem Polski?</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Kazimierz Wielki</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Bolesław Chrobry</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Mieszko I</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Władysław Łokietek</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-question">W którym roku Polska odzyskała niepodległość?</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">1914</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">1920</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">1918</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">1939</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Kliknij odpowiedź!</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /age10 -->
+
+
+<!-- ════════════════════════════════════
+     AGE 12–14
+════════════════════════════════════ -->
+<div class="age-section" id="age13">
+  <div class="age-header age13-bg" data-emoji="🎓">
+    <div class="age-icon">🎓</div>
+    <div>
+      <div class="age-title">Gimnazjaliści — 12–14 lat</div>
+      <div class="age-sub">Algebra, biologia, chemia, literatura, język angielski</div>
+    </div>
+  </div>
+  <div class="ws-grid">
+
+    <!-- CARD: Równania -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🔢</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age13d)">Matematyka</div>
+          <div class="ws-title">Równania liniowe</div>
+          <div class="ws-tags"><span class="tag">Algebra</span><span class="tag">12–14 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Znajdź x</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="background:var(--bg);padding:14px;border-radius:14px">
+              <div style="font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;margin-bottom:8px">2x + 4 = 12</div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-weight:700">x =</div>
+                <input class="math-input" id="eq13-1" type="number" data-ans="4" style="width:70px">
+              </div>
+            </div>
+            <div style="background:var(--bg);padding:14px;border-radius:14px">
+              <div style="font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;margin-bottom:8px">3x − 6 = 9</div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-weight:700">x =</div>
+                <input class="math-input" id="eq13-2" type="number" data-ans="5" style="width:70px">
+              </div>
+            </div>
+            <div style="background:var(--bg);padding:14px;border-radius:14px">
+              <div style="font-family:'Baloo 2',cursive;font-size:1.3rem;font-weight:800;margin-bottom:8px">5x + 3 = 28</div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-weight:700">x =</div>
+                <input class="math-input" id="eq13-3" type="number" data-ans="5" style="width:70px">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s13-1">☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetMath('eq13-1','eq13-2','eq13-3')">🔄</button>
+          <button class="btn-check" style="background:var(--age13d)" onclick="checkMath(['eq13-1','eq13-2','eq13-3'],'s13-1')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Biologia -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🧬</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age13d)">Biologia</div>
+          <div class="ws-title">Komórka i fotosynteza</div>
+          <div class="ws-tags"><span class="tag">Biologia</span><span class="tag">12–14 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="reading-passage" style="border-color:var(--age13)">
+          Fotosynteza to proces, w którym rośliny przekształcają energię słoneczną, wodę i dwutlenek węgla w glukozę i tlen. Zachodzi w chloroplastach, które zawierają chlorofil — zielony barwnik.
+        </div>
+        <div class="task">
+          <div class="task-label">Uzupełnij</div>
+          <div style="font-size:1rem;font-weight:700;line-height:3.2">
+            <div>Fotosynteza zachodzi w <input class="blank" id="bio13-1" data-ans="chloroplastach" placeholder="__________" style="width:150px">.</div>
+            <div>Zielony barwnik to <input class="blank" id="bio13-2" data-ans="chlorofil" placeholder="_________" style="width:120px">.</div>
+            <div>Produktem fotosyntezy jest <input class="blank" id="bio13-3" data-ans="glukoza" placeholder="_______" style="width:100px"> i tlen.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s13-2">☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetBlanks('bio13-1','bio13-2','bio13-3')">🔄</button>
+          <button class="btn-check" style="background:var(--age13d)" onclick="checkBlanks(['bio13-1','bio13-2','bio13-3'],'s13-2')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Angielski -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">🇬🇧</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age13d)">Język Angielski</div>
+          <div class="ws-title">Past Simple — czas przeszły</div>
+          <div class="ws-tags"><span class="tag">Angielski</span><span class="tag">12–14 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Wpisz formę przeszłą</div>
+          <div style="font-size:1rem;font-weight:700;line-height:3.2">
+            <div>go → <input class="blank" id="eng13-1" data-ans="went" placeholder="____" style="width:90px"></div>
+            <div>eat → <input class="blank" id="eng13-2" data-ans="ate" placeholder="____" style="width:90px"></div>
+            <div>have → <input class="blank" id="eng13-3" data-ans="had" placeholder="____" style="width:90px"></div>
+            <div>run → <input class="blank" id="eng13-4" data-ans="ran" placeholder="____" style="width:90px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Wynik: <span class="score-stars" id="s13-3">☆☆☆☆</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-reset" onclick="resetBlanks('eng13-1','eng13-2','eng13-3','eng13-4')">🔄</button>
+          <button class="btn-check" style="background:var(--age13d)" onclick="checkBlanks(['eng13-1','eng13-2','eng13-3','eng13-4'],'s13-3')">✅ Sprawdź</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD: Chemia -->
+    <div class="ws-card">
+      <div class="ws-card-header">
+        <div class="ws-icon">⚗️</div>
+        <div class="ws-info">
+          <div class="ws-subject" style="color:var(--age13d)">Chemia</div>
+          <div class="ws-title">Układ Okresowy — symbole</div>
+          <div class="ws-tags"><span class="tag">Chemia</span><span class="tag">12–14 lat</span></div>
+        </div>
+      </div>
+      <div class="ws-body">
+        <div class="task">
+          <div class="task-label">Dobierz symbol pierwiastka</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div>
+              <div class="mc-question">Symbol tlenu to...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Ox</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">O</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Tl</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">T</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-question">Symbol żelaza to...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Że</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Ze</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Fe</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Ir</div>
+              </div>
+            </div>
+            <div>
+              <div class="mc-question">Symbol złota to...</div>
+              <div class="mc-options">
+                <div class="mc-opt" onclick="mcCheck(this,false)">Zł</div>
+                <div class="mc-opt" onclick="mcCheck(this,true)">Au</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Go</div>
+                <div class="mc-opt" onclick="mcCheck(this,false)">Ag</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-footer">
+        <div class="score-display">Kliknij odpowiedź!</div>
+        <button class="btn-print" onclick="window.print()">🖨️ Drukuj</button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /age13 -->
+
+
+<!-- ═══════════════════════════════════════
+     PREMIUM
+═══════════════════════════════════════ -->
+<div class="premium">
+  <div class="premium-badge">👑 Wersja Premium</div>
+  <h2>Odblokuj 500+ Arkuszy!</h2>
+  <p>Dla rodziców i nauczycieli — pełny dostęp do wszystkich materiałów edukacyjnych, możliwość wydruku i edycji PDF.</p>
+  <div class="premium-grid">
+    <div class="perk"><span>📄</span>500+ arkuszy PDF</div>
+    <div class="perk"><span>🖊️</span>Edytowalne szablony</div>
+    <div class="perk"><span>📊</span>Śledzenie postępów</div>
+    <div class="perk"><span>🏆</span>Certyfikaty dla dzieci</div>
+    <div class="perk"><span>🆕</span>Nowe co tydzień</div>
+    <div class="perk"><span>👨‍👩‍👧</span>Do 5 dzieci</div>
+  </div>
+  <div class="price-row">
+    <div class="price-old">Normalna cena: 49 zł/miesiąc</div>
+    <div class="price-new">💎 tylko 19 zł / mies.</div>
+  </div>
+  <div>
+    <button class="btn-gold" onclick="alert('Dziękujemy za zainteresowanie! Płatności wkrótce dostępne 🎉')">
+      ⬇️ Zacznij teraz — 7 dni za darmo!
+    </button>
+  </div>
+  <p class="secure">🔒 Bezpieczna płatność · Anuluj kiedy chcesz · Bez zobowiązań</p>
+</div>
+
+</main><!-- /main -->
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup" onclick="this.classList.remove('show')">
+  <div class="popup" onclick="event.stopPropagation()">
+    <span class="popup-emoji" id="popup-emoji">🎉</span>
+    <h3 id="popup-title">Brawo!</h3>
+    <span class="popup-stars" id="popup-stars">⭐⭐⭐</span>
+    <p id="popup-msg">Świetna robota!</p>
+    <button class="popup-close" onclick="document.getElementById('popup').classList.remove('show')">Dzięki! 🦕</button>
+  </div>
+</div>
+
+<footer>
+  <p>📚 EduArkusze.pl — Darmowe materiały edukacyjne dla dzieci · Stworzone z ❤️ przez nauczycieli</p>
+  <p style="margin-top:8px;font-size:0.8rem">Matematyka · Język Polski · Przyroda · Historia · Geografia · Angielski · Chemia · Biologia</p>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   NAV SWITCHING
+═══════════════════════════════════════ */
+function showAge(id, btn) {
+  document.querySelectorAll('.age-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ═══════════════════════════════════════
+   MULTIPLE CHOICE
+═══════════════════════════════════════ */
+function mcCheck(el, correct) {
+  const group = el.closest('.mc-options');
+  if (group.querySelector('.correct, .wrong')) return; // already answered
+  if (correct) {
+    el.classList.add('correct');
+    el.textContent = '✅ ' + el.textContent;
+    showPopup(true, 1, 1);
+  } else {
+    el.classList.add('wrong');
+    el.textContent = '❌ ' + el.textContent;
+    // show correct
+    Array.from(group.children).forEach(opt => {
+      if (!opt.classList.contains('wrong') && !opt.classList.contains('correct')) {
+        // The correct one among remaining — we can't detect it automatically here
+        // so just highlight wrong
+      }
+    });
+  }
+}
+
+/* ═══════════════════════════════════════
+   COUNT CHECK
+═══════════════════════════════════════ */
+function checkCount(ids, answers, scoreId) {
+  let correct = 0;
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    const val = parseInt(el.value);
+    if (val === answers[i]) {
+      el.style.borderColor = '#27AE60';
+      el.style.background = '#F0FFF4';
+      correct++;
+    } else {
+      el.style.borderColor = '#E53E3E';
+      el.style.background = '#FFF5F5';
+    }
+  });
+  updateStars(scoreId, correct, ids.length);
+  showPopup(correct === ids.length, correct, ids.length);
+}
+
+/* ═══════════════════════════════════════
+   MATH CHECK
+═══════════════════════════════════════ */
+function checkMath(ids, scoreId) {
+  let correct = 0;
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const val = parseInt(el.value);
+    const ans = parseInt(el.dataset.ans);
+    el.classList.remove('correct', 'wrong');
+    if (!isNaN(val) && val === ans) {
+      el.classList.add('correct'); correct++;
+    } else if (el.value !== '') {
+      el.classList.add('wrong');
+    }
+  });
+  updateStars(scoreId, correct, ids.length);
+  showPopup(correct === ids.length, correct, ids.length);
+}
+
+function resetMath(...ids) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('correct','wrong'); }
+  });
+}
+
+/* ═══════════════════════════════════════
+   BLANK CHECK
+═══════════════════════════════════════ */
+function checkBlanks(ids, scoreId) {
+  let correct = 0;
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const val = el.value.trim().toLowerCase();
+    const ans = el.dataset.ans.toLowerCase();
+    el.classList.remove('correct', 'wrong');
+    if (val === ans) {
+      el.classList.add('correct'); correct++;
+    } else if (val !== '') {
+      el.classList.add('wrong');
+    }
+  });
+  updateStars(scoreId, correct, ids.length);
+  showPopup(correct === ids.length, correct, ids.length);
+}
+
+function resetBlanks(...ids) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('correct','wrong'); }
+  });
+}
+
+function resetCard(...ids) {
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = '';
+      el.style.borderColor = '';
+      el.style.background = '';
+    }
+  });
+}
+
+/* ═══════════════════════════════════════
+   FRACTIONS
+═══════════════════════════════════════ */
+function checkFractions() {
+  const f1 = document.getElementById('f10-1');
+  const f2 = document.getElementById('f10-2');
+  let correct = 0;
+  // Accept "3" for 3/4 or "3/4"
+  const v1 = f1.value.trim().replace(/\s/g,'');
+  const v2 = f2.value.trim().replace(/\s/g,'');
+  if (v1 === '3' || v1 === '3/4') { f1.classList.add('correct'); correct++; }
+  else if (v1) { f1.classList.add('wrong'); }
+  if (v2 === '4' || v2 === '4/8' || v2 === '1/2') { f2.classList.add('correct'); correct++; }
+  else if (v2) { f2.classList.add('wrong'); }
+  updateStars('s10-1', correct, 2);
+  showPopup(correct === 2, correct, 2);
+}
+
+/* ═══════════════════════════════════════
+   STARS
+═══════════════════════════════════════ */
+function updateStars(id, correct, total) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const stars = Math.round((correct / total) * el.textContent.length);
+  const filled = '⭐'.repeat(stars);
+  const empty  = '☆'.repeat(total - stars);
+  el.textContent = filled + empty;
+}
+
+/* ═══════════════════════════════════════
+   POPUP
+═══════════════════════════════════════ */
+function showPopup(perfect, correct, total) {
+  const popup = document.getElementById('popup');
+  const ratio = correct / total;
+  let emoji, title, msg, stars;
+
+  if (perfect || ratio === 1) {
+    emoji = '🏆'; title = 'Doskonale!';
+    msg = `Wszystkie ${total} odpowiedzi poprawne! Jesteś mistrzem!`;
+    stars = '⭐⭐⭐';
+  } else if (ratio >= 0.6) {
+    emoji = '😊'; title = 'Dobra robota!';
+    msg = `${correct} z ${total} poprawnie. Jeszcze trochę ćwiczeń!`;
+    stars = '⭐⭐☆';
+  } else {
+    emoji = '💪'; title = 'Próbuj dalej!';
+    msg = `${correct} z ${total} poprawnie. Nie poddawaj się!`;
+    stars = '⭐☆☆';
+  }
+
+  document.getElementById('popup-emoji').textContent = emoji;
+  document.getElementById('popup-title').textContent = title;
+  document.getElementById('popup-msg').textContent = msg;
+  document.getElementById('popup-stars').textContent = stars;
+  popup.classList.add('show');
+  if (perfect) confetti();
+}
+
+/* ═══════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════ */
+function confetti() {
+  const colors = ['#FF6B9D','#FFD700','#6FCF97','#5BB8F5','#B07FF5','#FF9A5C'];
+  for (let i = 0; i < 50; i++) {
+    const d = document.createElement('div');
+    const size = 8 + Math.random() * 10;
+    d.style.cssText = `
+      position:fixed;width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>0.5?'50%':'3px'};
+      left:${Math.random()*100}vw;top:-20px;
+      pointer-events:none;z-index:9999;
+      animation:cffall ${0.8+Math.random()*1.5}s ease-in forwards;
+      animation-delay:${Math.random()*0.6}s;
+    `;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 2800);
+  }
+}
+const cfStyle = document.createElement('style');
+cfStyle.textContent = `
+  @keyframes cffall {
+    0%{transform:translateY(0) rotate(0deg);opacity:1}
+    100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+  }
+`;
+document.head.appendChild(cfStyle);
+
+/* ═══════════════════════════════════════
+   CANVAS DRAWING
+═══════════════════════════════════════ */
+const canvasColors = {};
+
+function initCanvas(canvasId, hintId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const container = canvas.parentElement;
+  canvas.width  = container.offsetWidth  || 300;
+  canvas.height = container.offsetHeight || 110;
+  const ctx = canvas.getContext('2d');
+  canvasColors[canvasId] = '#333';
+  let drawing = false;
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: (src.clientX - rect.left) * (canvas.width / rect.width),
+             y: (src.clientY - rect.top)  * (canvas.height / rect.height) };
+  }
+  function start(e) {
+    drawing = true;
+    const p = getPos(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    document.getElementById(hintId).style.display = 'none';
+    e.preventDefault();
+  }
+  function move(e) {
+    if (!drawing) return;
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = canvasColors[canvasId];
+    ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.stroke(); e.preventDefault();
+  }
+  function end() { drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  canvas.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', end);
+}
+
+function setColor(canvasId, color) { canvasColors[canvasId] = color; }
+
+function clearCanvas(canvasId, hintId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+  document.getElementById(hintId).style.display = '';
+}
+
+window.addEventListener('load', () => {
+  initCanvas('canvas3', 'draw3-hint');
+});
+window.addEventListener('resize', () => {
+  initCanvas('canvas3', 'draw3-hint');
+});
+</script>
+</body>
+</html>
